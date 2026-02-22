@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-SPORTS FF Tournament</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#0b0f2a,#000);
+  color:#fff;
+  font-family:Arial, sans-serif;
+}
+h1,h2{text-align:center;margin:15px 0}
+.section{
+  margin:20px;
+  padding:15px;
+  background:#050816;
+  border-radius:10px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  border:1px solid #333;
+  padding:6px;
+  text-align:center;
+}
+input{
+  width:95%;
+  padding:5px;
+}
+button{
+  padding:10px 20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* 🔽 শুধু Kill & Position ছোট */
+.small{
+  width:50px;
+  padding:4px;
+  text-align:center;
+}
+
+#resultTable tr{background:#1a1f4a}
+#resultTable tr:nth-child(2){background:#ffd21f;color:#000;font-weight:bold}
+#resultTable tr:nth-child(3){background:#d7d7d7;color:#000}
+#resultTable tr:nth-child(4){background:#ff9f40;color:#000}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 E-SPORTS FF 🔥</h1>
+
+<!-- TEAM ENTRY -->
+<div class="section">
+<h2>Team Entry</h2>
+<table>
+<tr>
+<th>SN</th>
+<th>Team Name</th>
+<th>Team Leader</th>
+</tr>
+
+<script>
+for(let i=1;i<=12;i++){
+document.write(`
+<tr>
+<td>${i}</td>
+<td><input id="team${i}"></td>
+<td><input id="leader${i}"></td>
+</tr>
+`);
+}
+</script>
+</table>
+
+<div style="text-align:center;margin-top:15px">
+<button onclick="addAllTeams()">➕ Add All Teams to Match</button>
+</div>
+</div>
+
+<!-- MATCH ENTRY -->
+<div class="section">
+<h2>Match Entry</h2>
+<table>
+<tr>
+<th>SN</th>
+<th>Team</th>
+<th>Leader</th>
+<th>B Kill</th><th>B Pos</th>
+<th>P Kill</th><th>P Pos</th>
+<th>K Kill</th><th>K Pos</th>
+</tr>
+
+<script>
+for(let i=1;i<=12;i++){
+document.write(`
+<tr>
+<td>${i}</td>
+<td><input id="mteam${i}" readonly></td>
+<td><input id="mleader${i}" readonly></td>
+<td><input id="bk${i}" type="number" class="small"></td>
+<td><input id="bp${i}" type="number" class="small"></td>
+<td><input id="pk${i}" type="number" class="small"></td>
+<td><input id="pp${i}" type="number" class="small"></td>
+<td><input id="kk${i}" type="number" class="small"></td>
+<td><input id="kp${i}" type="number" class="small"></td>
+</tr>
+`);
+}
+</script>
+</table>
+
+<div style="text-align:center;margin-top:15px">
+<button onclick="calculate()">🏆 Calculate Final Result</button>
+</div>
+</div>
+
+<!-- FINAL RESULT -->
+<div class="section">
+<h2>FINAL RESULT</h2>
+<table id="resultTable">
+<tr>
+<th>Rank</th>
+<th>Team Name</th>
+<th>Kill</th>
+<th>Place</th>
+<th>Total</th>
+</tr>
+</table>
+</div>
+
+<script>
+function addAllTeams(){
+  for(let i=1;i<=12;i++){
+    document.getElementById("mteam"+i).value =
+      document.getElementById("team"+i).value;
+    document.getElementById("mleader"+i).value =
+      document.getElementById("leader"+i).value;
+  }
+}
+
+function calculate(){
+let data=[];
+
+for(let i=1;i<=12;i++){
+let team=document.getElementById("mteam"+i).value;
+if(!team) continue;
+
+let bk=+document.getElementById("bk"+i).value||0;
+let pk=+document.getElementById("pk"+i).value||0;
+let kk=+document.getElementById("kk"+i).value||0;
+
+let bp=+document.getElementById("bp"+i).value||13;
+let pp=+document.getElementById("pp"+i).value||13;
+let kp=+document.getElementById("kp"+i).value||13;
+
+let kill=bk+pk+kk;
+let place=(13-bp)+(13-pp)+(13-kp);
+
+data.push({
+team,
+kill,
+place,
+total:kill+place
+});
+}
+
+data.sort((a,b)=>b.total-a.total);
+
+let html=`
+<tr>
+<th>Rank</th>
+<th>Team Name</th>
+<th>Kill</th>
+<th>Place</th>
+<th>Total</th>
+</tr>`;
+
+data.forEach((d,i)=>{
+html+=`
+<tr>
+<td>${i+1}</td>
+<td>${d.team}</td>
+<td>${d.kill}</td>
+<td>${d.place}</td>
+<td>${d.total}</td>
+</tr>`;
+});
+
+document.getElementById("resultTable").innerHTML=html;
+}
+</script>
+
+</body>
+</html>
